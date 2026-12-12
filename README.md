@@ -106,6 +106,8 @@ Replace these assumed values with values from your course textbook or instructor
 - Discuss possible reasons for any difference.
 
 ## 5.Output
+<img width="960" height="600" alt="image" src="https://github.com/user-attachments/assets/9077e0af-561c-4558-a8c6-3b5ee565eefd" />
+
 
 
 ## 7. Results and observations
