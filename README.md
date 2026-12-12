@@ -49,6 +49,9 @@ The design load is the smallest of these four capacities.
 
 ### Dimensions read from the drawing
 
+<img width="602" height="419" alt="image" src="https://github.com/user-attachments/assets/b9f9f71b-a100-44b1-9e52-ea03b3c135b3" />
+
+
 | Feature | Dimension |
 | --- | ---: |
 | Rod diameter, `d` | 25 mm (φ25) |
