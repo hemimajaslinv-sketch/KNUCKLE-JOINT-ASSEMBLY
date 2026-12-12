@@ -1,3 +1,112 @@
+# Experiment 1: Knuckle Joint
+
+## 1. Aim
+
+- Study the construction and function of a knuckle joint from its assembly drawing.
+- Identify the parts and their materials from the parts list.
+- Calculate the safe load the joint can carry by checking rod tension, pin shear, and crushing of the eye and fork.
+- Compare the calculated design load with the load observed in a tensile test of the joint.
+
+## 2. Apparatus
+
+### Hardware
+
+- Knuckle joint assembly: fork end (1), eye end (2), pin (3), collar (4), and taper pin (5)
+- Universal Testing Machine (UTM) with tensile grips and a load cell
+- Vernier caliper (0.02 mm least count) and micrometer (0.01 mm)
+- Steel rule and scale
+- Dial gauge (optional, for extension measurement)
+
+### Software
+
+- Python 3.8 or later (standard library only; no extra packages)
+- Git and GitHub for version control
+
+### Materials (from the parts list)
+
+| Sl. No. | Name | Material | Qty. |
+| --- | --- | --- | ---: |
+| 1 | Fork end | Forged steel | 1 |
+| 2 | Eye end | Forged steel | 1 |
+| 3 | Pin | Mild steel | 1 |
+| 4 | Collar | Mild steel | 1 |
+| 5 | Taper pin | Mild steel | 1 |
+
+## 3. Theory and dimensions
+
+A knuckle joint connects two rods subjected to axial tensile load. The fork end and eye end are coupled by a pin, which is held in place by a collar and a taper pin. The joint is designed by checking the capacity of each component and using the smallest capacity as the design load.
+
+For an axial load **P**, the standard failure checks used in this experiment are:
+
+| Failure mode | Capacity formula | Dimensions |
+| --- | --- | --- |
+| Rod in tension | `P = σt × (π/4) × d²` | `d = 25 mm` |
+| Pin in double shear | `P = 2 × τ × (π/4) × d₁²` | `d₁ = 24 mm` |
+| Crushing of eye | `P = σc × d₁ × b` | `b = 28 mm` |
+| Crushing of fork | `P = σc × d₁ × 2t` | `t = 18 mm` per arm |
+
+The design load is the smallest of these four capacities.
+
+### Dimensions read from the drawing
+
+| Feature | Dimension |
+| --- | ---: |
+| Rod diameter, `d` | 25 mm (φ25) |
+| Pin diameter, `d₁` | 24 mm (φ24) |
+| Eye outer radius | 24 mm (R24; outer diameter 48 mm) |
+| Eye thickness, `b` | 28 mm |
+| Fork arm thickness, `t` | 18 mm per arm (two arms) |
+| Collar diameter | 38 mm (φ38) |
+| Collar thickness | 12 mm |
+| Taper pin diameter | 5 mm (φ5) |
+| Taper pin length | 44 mm |
+| Fork length | 104 mm |
+| Eye length | 86 mm |
+
+### Assumed allowable stresses
+
+| Stress | Symbol | Assumed value |
+| --- | --- | ---: |
+| Tensile (forged steel rod) | `σt` | 75 MPa |
+| Shear (pin) | `τ` | 60 MPa |
+| Crushing | `σc` | 150 MPa |
+
+Replace these assumed values with values from your course textbook or instructor's data sheet if they differ.
+
+## 4. Procedure
+
+### Part A: Drawing study
+
+1. Study the assembly drawing and identify each of the five parts.
+2. Note the main dimensions and record them in the table above.
+3. Identify the locking arrangement: the taper pin passes through the collar to prevent the pin from sliding out.
+
+### Part B: Analytical design (Python)
+
+1. Clone this repository and run `python knuckle_joint.py`.
+2. The program calculates the four capacities, identifies the governing mode, and computes stresses and factors of safety at the design load.
+3. Results are printed to the console and saved to `results/design_results.csv`.
+
+### Part C: Physical tensile test (optional lab)
+
+1. Measure the rod and pin diameters with the micrometer at three locations each, then record the mean values.
+2. Assemble the joint, insert the pin, fit the collar, and secure it with the taper pin.
+3. Fix the fork end and eye end in the UTM grips.
+4. Apply the load gradually at a constant rate (about 1 kN/min) and note the loads at yield and failure.
+5. Repeat the test three times and record the readings.
+6. Enter the mean failure load in `MEASURED_FAILURE_KN` and run the script to compute the percentage deviation.
+
+### Part D: Analysis
+
+- Compare the design load with the measured failure load.
+- Identify which component failed in the test and whether it matches the governing mode in the calculation.
+- Discuss possible reasons for any difference.
+
+## 5. Source code
+
+Save the following as `knuckle_joint.py`:
+
+```python
 """
 Experiment 1: Knuckle Joint - Design Load Analysis
 --------------------------------------------------
@@ -34,6 +143,7 @@ STRESS = {
     "shear": 60.0,      # tau     : pin, mild steel
     "crushing": 150.0,  # sigma_c : bearing on eye and fork
 }
+
 
 # Optional: measured failure load from the UTM test (kN).
 # Set to None if no physical test was carried out.
@@ -158,3 +268,72 @@ def main():
 
 if __name__ == "__main__":
     main()
+```
+
+### File structure
+
+```text
+knuckle-joint-experiment/
+├── README.md
+├── knuckle_joint.py
+├── results/
+│   └── design_results.csv        (generated)
+└── data/
+    └── observations.csv          (optional lab readings)
+```
+
+## 6. Sample output
+
+Running `python knuckle_joint.py` with the assumed values above and the illustrative measured load of 39.20 kN produces:
+
+```text
+Knuckle Joint - Design Load Analysis
+========================================
+
+Load capacity of each failure mode:
+  Rod in tension        :   36815.54 N  (  36.82 kN)
+  Pin in double shear   :   54286.72 N  (  54.29 kN)
+  Eye crushing          :  100800.00 N  ( 100.80 kN)
+  Fork crushing         :  129600.00 N  ( 129.60 kN)
+
+Design load P = 36815.54 N (36.82 kN)
+Governing failure mode: Rod in tension
+
+Stresses at design load:
+  Rod tensile stress (MPa)    :    75.00
+  Pin shear stress (MPa)      :    40.69
+  Eye crushing stress (MPa)   :    54.78
+  Fork crushing stress (MPa)  :    42.61
+
+Factor of safety:
+  Rod   :   1.00
+  Pin   :   1.47
+  Eye   :   2.74
+  Fork  :   3.52
+
+Results saved to results/design_results.csv
+
+Comparison with UTM test:
+  Design load   : 36.82 kN
+  Measured load : 39.20 kN
+  Deviation     : +6.46 %
+```
+
+The measured load of 39.20 kN is a placeholder for illustration. Replace it with your own UTM readings; set `MEASURED_FAILURE_KN = None` if no physical test was carried out.
+
+## 7. Results and observations
+
+| Parameter | Value |
+| --- | ---: |
+| Design load (rod in tension governs) | 36.82 kN |
+| Pin shear capacity | 54.29 kN |
+| Eye crushing capacity | 100.80 kN |
+| Fork crushing capacity | 129.60 kN |
+| Illustrative measured failure load (placeholder) | 39.20 kN |
+| Deviation from design load (illustrative) | +6.46% |
+
+The rod in tension is the weakest element under the assumed values. The pin factor of safety is about 1.5, while the eye and fork factors are above 2.5. The illustrative measured load is slightly above the calculated design load; actual test results may differ because of material properties, manufacturing tolerances, alignment, and the assumptions used for allowable stresses.
+
+## 8. Conclusion
+
+For the stated dimensions and assumed allowable stresses, the calculated design load is approximately **36.8 kN**, governed by rod tension. The pin, eye, and fork have higher calculated capacities under the failure checks included here. Compare this analytical value with actual UTM measurements and inspect the failed component to assess how well the model represents the tested joint.
